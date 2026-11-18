@@ -1,8 +1,14 @@
 ﻿# TaskFlow
 
-Sistema de gerenciamento de tarefas academicas. O projeto foi desenvolvido inicialmente na disciplina de **Design Patterns** (Projetos Finais 01 e 02) e reaproveitado na disciplina de **DevOps**, onde recebeu uma pipeline DevSecOps completa: build, analise de qualidade, analise de seguranca, publicacao da imagem e deploy em um cluster Kubernetes (kind).
+Sistema de gerenciamento de tarefas academicas. O projeto foi desenvolvido inicialmente na disciplina de **Design Patterns** (Projetos Finais 01 e 02) reaproveitado na disciplina de **DevOps**, onde recebeu uma pipeline DevSecOps completa (build, analise de qualidade, analise de seguranca, publicacao da imagem e deploy em um cluster Kubernetes kind), e agora e a base do trabalho de **Refatoracao**, que identifica code smells e os corrige em pequenos passos, guiados por testes e metricas.
 
 ## Integrantes
+
+**Refatoracao**
+
+- Eunice Correia
+- Maria Laura
+- Vitoria Viana
 
 **DevOps (Pipeline DevSecOps)**
 
@@ -16,6 +22,80 @@ Sistema de gerenciamento de tarefas academicas. O projeto foi desenvolvido inici
 - Eunice Correia
 - Maria Laura
 - Vitoria Viana
+
+---
+
+## Projeto Refatoracao
+
+O objetivo e melhorar a qualidade interna do TaskFlow **sem alterar o comportamento externo** (rotas, payloads e codigos de status da API continuam iguais). Cada refatoracao parte de testes que fixam o comportamento atual, aplica uma tecnica do catalogo de Fowler e chega na `main` por Pull Request, com o CI verde.
+
+### Versao Original
+
+| Item | Valor |
+|---|---|
+| Commit | `54949a74a1224457b7df670c20888f5e17b420fb` (`54949a7`) |
+| Tag | [`v0-original`](https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/v0-original) |
+| Branch | [`original`](https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/original) (congelada, nao recebe commits) |
+
+### Entregas
+
+| Entrega | Conteudo | Documento |
+|---|---|---|
+| 01 | Dossie e diagnostico inicial: baseline, catalogo de smells e plano de refatoracao | [docs/Entrega 01 Dossiê e diagnóstico inicial.md](docs/Entrega%2001%20Dossi%C3%AA%20e%20diagn%C3%B3stico%20inicial.md) |
+
+As saidas originais das ferramentas usadas no baseline estao na pasta [`baseline/`](baseline/).
+
+### Baseline (versao original)
+
+| Metrica | Backend (.NET) | Frontend (React) |
+|---|---|---|
+| Linhas de codigo (cloc) | 1.150 (C#) | 902 (JS/JSX) + 560 (CSS) |
+| Testes | 0 | 27 (todos passando) |
+| Cobertura de linhas | 0% | 45,77% |
+| Avisos do linter / compilador | 10 no build; 28 com os analisadores .NET | 0 (ESLint) |
+| Complexidade ciclomatica maxima | a medir no PR 0 | 32 (`TarefaCard`) |
+| Vulnerabilidades em dependencias | 1 alta (`SQLitePCLRaw`) | 10 (3 moderadas, 7 altas) |
+
+Total do projeto (cloc): **78 arquivos, 3.955 linhas de codigo**.
+
+### Code Smells Identificados
+
+Foram catalogados **35 smells** (20 no backend e 15 no frontend), 6 deles de impacto alto:
+
+- **S01**: codigo duplicado nas transicoes de estado (`TarefaAplic`)
+- **S02**: a listagem de tarefas dispara notificacoes (efeito colateral em consulta)
+- **S07**: lista longa de parametros repetida em servico e entidade
+- **S09**: `NullReferenceException` quando a descricao nao e enviada (HTTP 500)
+- **S21**: `App.jsx` como *God Component* (405 linhas, 58 funcoes)
+- **S26**: polling de `/api/notificacoes`, endpoint que nao existe no backend
+
+O catalogo completo (ID, smell, categoria, arquivo:linha e impacto) esta no dossie da Entrega 01.
+
+### Plano de Refatoracao
+
+| PR | Foco |
+|---|---|
+| 0 | Infra de qualidade: `.editorconfig`, analisadores .NET, Prettier, Husky, job de backend no CI |
+| 1-2 | Testes de caracterizacao do backend (xUnit) e dos componentes do frontend |
+| 3-8 | Backend: nomes e organizacao, objeto de parametros, invariantes na entidade, transicoes sem duplicacao, remocao do *Middle Man*, strategies e repositorio |
+| 9-11 | Frontend: cliente HTTP unico, divisao do `App.jsx` em hooks e componentes, simplificacao do `TarefaCard` |
+| 12 | Configuracao e relatorio final com as metricas antes e depois |
+
+### Ferramentas
+
+| Finalidade | Backend | Frontend |
+|---|---|---|
+| Linter | Roslyn analyzers, SonarAnalyzer.CSharp | ESLint |
+| Formatador | `dotnet format` + `.editorconfig` | Prettier |
+| Testes | xUnit, NSubstitute, `WebApplicationFactory` | Vitest + Testing Library |
+| Cobertura | coverlet + ReportGenerator | `@vitest/coverage-v8` |
+| CI | GitHub Actions + SonarQube Cloud | GitHub Actions + SonarQube Cloud |
+| Hooks | Husky + lint-staged + commitlint | Husky + lint-staged + commitlint |
+| IA | Claude (Anthropic), com revisao humana obrigatoria e registro de uso em cada PR | idem |
+
+### Fora do Escopo
+
+A pipeline DevSecOps (workflow, Dockerfiles, manifests k8s), o `index.css`, trocas de tecnologia, novas funcionalidades e atualizacoes de dependencias vulneraveis nao fazem parte da refatoracao.
 
 ---
 
