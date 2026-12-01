@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskFlow.API.Convencoes;
-using TaskFlow.API.Facade;
+using TaskFlow.Aplicacao.IAplic;
 using TaskFlow.Aplicacao.DTOs;
 using TaskFlow.Dominio.Classe;
 
@@ -11,11 +11,11 @@ namespace TaskFlow.API.Controllers;
 [ApiConventionType(typeof(TarefasControllerStatusCodes))]
 public sealed class TarefasController : ControllerBase
 {
-    private readonly ITarefaFacade _facade;
+    private readonly ITarefaAplic _tarefaAplic;
 
-    public TarefasController(ITarefaFacade facade)
+    public TarefasController(ITarefaAplic tarefaAplic)
     {
-        _facade = facade;
+        _tarefaAplic = tarefaAplic;
     }
 
     [HttpGet]
@@ -24,14 +24,14 @@ public sealed class TarefasController : ControllerBase
         [FromQuery] EnumOrdenacaoTarefa? ordenacao,
         CancellationToken cancellationToken)
     {
-        var tarefas = await _facade.ListarAsync(status, ordenacao, cancellationToken);
+        var tarefas = await _tarefaAplic.ListarAsync(status, ordenacao, cancellationToken);
         return Ok(tarefas);
     }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<TarefaDto>> ObterPorId(int id, CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.ObterPorIdAsync(id, cancellationToken);
+        var tarefa = await _tarefaAplic.ObterPorIdAsync(id, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 
@@ -40,7 +40,7 @@ public sealed class TarefasController : ControllerBase
         [FromBody] TarefaCriarDto dto,
         CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.CriarAsync(dto, cancellationToken);
+        var tarefa = await _tarefaAplic.CriarAsync(dto, cancellationToken);
         return CreatedAtAction(nameof(ObterPorId), new { id = tarefa.Id }, tarefa);
     }
 
@@ -50,42 +50,42 @@ public sealed class TarefasController : ControllerBase
         [FromBody] TarefaAtualizarDto dto,
         CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.AtualizarAsync(id, dto, cancellationToken);
+        var tarefa = await _tarefaAplic.AtualizarAsync(id, dto, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Excluir(int id, CancellationToken cancellationToken)
     {
-        var excluida = await _facade.ExcluirAsync(id, cancellationToken);
+        var excluida = await _tarefaAplic.ExcluirAsync(id, cancellationToken);
         return excluida ? NoContent() : NotFound();
     }
 
     [HttpPatch("{id:int}/pausar")]
     public async Task<ActionResult<TarefaDto>> Pausar(int id, CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.TransicionarAsync(id, "pausar", cancellationToken);
+        var tarefa = await _tarefaAplic.PausarAsync(id, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 
     [HttpPatch("{id:int}/retomar")]
     public async Task<ActionResult<TarefaDto>> Retomar(int id, CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.TransicionarAsync(id, "retomar", cancellationToken);
+        var tarefa = await _tarefaAplic.RetomarAsync(id, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 
     [HttpPatch("{id:int}/concluir")]
     public async Task<ActionResult<TarefaDto>> Concluir(int id, CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.TransicionarAsync(id, "concluir", cancellationToken);
+        var tarefa = await _tarefaAplic.ConcluirAsync(id, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 
     [HttpPatch("{id:int}/reabrir")]
     public async Task<ActionResult<TarefaDto>> Reabrir(int id, CancellationToken cancellationToken)
     {
-        var tarefa = await _facade.TransicionarAsync(id, "reabrir", cancellationToken);
+        var tarefa = await _tarefaAplic.ReabrirAsync(id, cancellationToken);
         return tarefa is null ? NotFound() : Ok(tarefa);
     }
 }
