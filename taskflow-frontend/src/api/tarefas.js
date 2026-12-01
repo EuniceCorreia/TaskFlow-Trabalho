@@ -1,12 +1,34 @@
 const BASE = '/api/tarefas';
 
+// Faz a chamada com fetch e lança um erro com a mensagem informada se a API falhar.
+// Recebe os mesmos argumentos do fetch (url e, quando houver, as opções).
+async function requisitar(mensagemErro, ...argumentosFetch) {
+  const res = await fetch(...argumentosFetch);
+  if (!res.ok) throw new Error(mensagemErro);
+  return res;
+}
+
+// Opções de envio de uma tarefa em JSON (usadas no POST e no PUT).
+function opcoesJson(method, dto) {
+  return {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(dto),
+  };
+}
+
+// Transições de status: PATCH em /api/tarefas/{id}/{acao}.
+async function transicionar(id, acao, mensagemErro) {
+  const res = await requisitar(mensagemErro, `${BASE}/${id}/${acao}`, { method: 'PATCH' });
+  return res.json();
+}
+
 export async function listar(status, ordenacao) {
   const params = new URLSearchParams();
   if (status) params.append('status', status);
   if (ordenacao) params.append('ordenacao', ordenacao);
   const qs = params.toString();
-  const res = await fetch(qs ? `${BASE}?${qs}` : BASE);
-  if (!res.ok) throw new Error('Erro ao buscar tarefas');
+  const res = await requisitar('Erro ao buscar tarefas', qs ? `${BASE}?${qs}` : BASE);
   return res.json();
 }
 
@@ -21,50 +43,31 @@ export async function buscarNotificacoes() {
 }
 
 export async function criar(dto) {
-  const res = await fetch(BASE, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  });
-  if (!res.ok) throw new Error('Erro ao criar tarefa');
+  const res = await requisitar('Erro ao criar tarefa', BASE, opcoesJson('POST', dto));
   return res.json();
 }
 
 export async function atualizar(id, dto) {
-  const res = await fetch(`${BASE}/${id}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  });
-  if (!res.ok) throw new Error('Erro ao atualizar tarefa');
+  const res = await requisitar('Erro ao atualizar tarefa', `${BASE}/${id}`, opcoesJson('PUT', dto));
   return res.json();
 }
 
 export async function excluir(id) {
-  const res = await fetch(`${BASE}/${id}`, { method: 'DELETE' });
-  if (!res.ok) throw new Error('Erro ao excluir tarefa');
+  await requisitar('Erro ao excluir tarefa', `${BASE}/${id}`, { method: 'DELETE' });
 }
 
-export async function concluir(id) {
-  const res = await fetch(`${BASE}/${id}/concluir`, { method: 'PATCH' });
-  if (!res.ok) throw new Error('Erro ao concluir tarefa');
-  return res.json();
+export function concluir(id) {
+  return transicionar(id, 'concluir', 'Erro ao concluir tarefa');
 }
 
-export async function reabrir(id) {
-  const res = await fetch(`${BASE}/${id}/reabrir`, { method: 'PATCH' });
-  if (!res.ok) throw new Error('Erro ao reabrir tarefa');
-  return res.json();
+export function reabrir(id) {
+  return transicionar(id, 'reabrir', 'Erro ao reabrir tarefa');
 }
 
-export async function pausar(id) {
-  const res = await fetch(`${BASE}/${id}/pausar`, { method: 'PATCH' });
-  if (!res.ok) throw new Error('Erro ao pausar tarefa');
-  return res.json();
+export function pausar(id) {
+  return transicionar(id, 'pausar', 'Erro ao pausar tarefa');
 }
 
-export async function retomar(id) {
-  const res = await fetch(`${BASE}/${id}/retomar`, { method: 'PATCH' });
-  if (!res.ok) throw new Error('Erro ao retomar tarefa');
-  return res.json();
+export function retomar(id) {
+  return transicionar(id, 'retomar', 'Erro ao retomar tarefa');
 }
