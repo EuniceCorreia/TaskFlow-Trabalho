@@ -39,9 +39,7 @@ export default function TarefaForm({ tarefaEditando, onSalvar, onCancelar }) {
   return (
     <div className="modal-overlay">
       <div className="modal">
-        <h2 className="modal-titulo">
-          {tarefaEditando ? '✏️ Editar Tarefa' : '📝 Nova Tarefa'}
-        </h2>
+        <h2 className="modal-titulo">{tarefaEditando ? '✏️ Editar Tarefa' : '📝 Nova Tarefa'}</h2>
         <form onSubmit={handleSubmit} className="form">
           <label>Título *</label>
           <input
@@ -73,18 +71,14 @@ export default function TarefaForm({ tarefaEditando, onSalvar, onCancelar }) {
           <label>Prioridade</label>
           <select name="prioridade" value={form.prioridade} onChange={handleChange}>
             {PRIORIDADES.map(p => (
-              <option key={p} value={p}>{p === 'Media' ? 'Média' : p}</option>
+              <option key={p} value={p}>
+                {p === 'Media' ? 'Média' : p}
+              </option>
             ))}
           </select>
 
           <label>Data de Entrega *</label>
-          <input
-            type="date"
-            name="dataEntrega"
-            value={form.dataEntrega}
-            onChange={handleChange}
-            required
-          />
+          <input type="date" name="dataEntrega" value={form.dataEntrega} onChange={handleChange} required />
 
           <div className="form-botoes">
             <button type="button" className="btn-cancelar" onClick={onCancelar}>

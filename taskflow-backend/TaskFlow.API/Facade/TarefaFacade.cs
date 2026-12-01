@@ -42,10 +42,10 @@ public sealed class TarefaFacade : ITarefaFacade
     {
         return acao switch
         {
-            "pausar"   => await _tarefaAplic.PausarAsync(id, cancellationToken),
-            "retomar"  => await _tarefaAplic.RetomarAsync(id, cancellationToken),
+            "pausar" => await _tarefaAplic.PausarAsync(id, cancellationToken),
+            "retomar" => await _tarefaAplic.RetomarAsync(id, cancellationToken),
             "concluir" => await _tarefaAplic.ConcluirAsync(id, cancellationToken),
-            "reabrir"  => await _tarefaAplic.ReabrirAsync(id, cancellationToken),
+            "reabrir" => await _tarefaAplic.ReabrirAsync(id, cancellationToken),
             _ => throw new ArgumentException($"Acao de transicao desconhecida: {acao}")
         };
     }

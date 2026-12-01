@@ -15,7 +15,7 @@ public sealed class FiltragemFactory : FiltroTarefaFactory
     {
         return _tipo switch
         {
-            EnumOrdenacaoTarefa.ApenasAtrasadas  => new FiltrarAtrasadasStrategy(),
+            EnumOrdenacaoTarefa.ApenasAtrasadas => new FiltrarAtrasadasStrategy(),
             EnumOrdenacaoTarefa.ApenasConcluidas => new FiltrarConcluidasStrategy(),
             _ => throw new InvalidOperationException($"Tipo de filtragem nao suportado: {_tipo}")
         };

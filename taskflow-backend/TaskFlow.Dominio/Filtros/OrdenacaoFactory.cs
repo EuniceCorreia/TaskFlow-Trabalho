@@ -15,9 +15,9 @@ public sealed class OrdenacaoFactory : FiltroTarefaFactory
     {
         return _tipo switch
         {
-            EnumOrdenacaoTarefa.PorData       => new OrdenarPorDataStrategy(),
+            EnumOrdenacaoTarefa.PorData => new OrdenarPorDataStrategy(),
             EnumOrdenacaoTarefa.PorPrioridade => new OrdenarPorPrioridadeStrategy(),
-            EnumOrdenacaoTarefa.PorTitulo     => new OrdenarPorTituloStrategy(),
+            EnumOrdenacaoTarefa.PorTitulo => new OrdenarPorTituloStrategy(),
             _ => throw new InvalidOperationException($"Tipo de ordenacao nao suportado: {_tipo}")
         };
     }

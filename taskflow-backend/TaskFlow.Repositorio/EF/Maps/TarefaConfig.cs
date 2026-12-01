@@ -10,44 +10,44 @@ public sealed class TarefaConfig : IEntityTypeConfiguration<Tarefa>
     {
         builder.ToTable("Tarefas");
 
-        builder.HasKey( t => t.Id);
+        builder.HasKey(t => t.Id);
 
-        builder.Property( t => t.Id)
+        builder.Property(t => t.Id)
             .ValueGeneratedOnAdd();
 
-        builder.Property( t => t.Titulo)
+        builder.Property(t => t.Titulo)
             .HasMaxLength(120)
             .IsRequired();
 
-        builder.Property( t => t.Descricao)
+        builder.Property(t => t.Descricao)
             .HasMaxLength(1000)
             .IsRequired();
 
-        builder.Property( t => t.Disciplina)
+        builder.Property(t => t.Disciplina)
             .HasMaxLength(100)
             .IsRequired();
 
-        builder.Property( t => t.Prioridade)
+        builder.Property(t => t.Prioridade)
             .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
 
-        builder.Property( t => t.DataEntrega)
+        builder.Property(t => t.DataEntrega)
             .IsRequired();
 
-        builder.Property( t => t.Status)
+        builder.Property(t => t.Status)
             .HasConversion<string>()
             .HasMaxLength(20)
             .IsRequired();
 
-        builder.Property( t => t.CriadaEm)
+        builder.Property(t => t.CriadaEm)
             .IsRequired();
 
-        builder.Property( t => t.AtualizadaEm);
+        builder.Property(t => t.AtualizadaEm);
 
-        builder.HasIndex( t => t.Status);
-        builder.HasIndex( t => t.DataEntrega);
-        builder.HasIndex( t => new { t.Disciplina, t.Titulo })
+        builder.HasIndex(t => t.Status);
+        builder.HasIndex(t => t.DataEntrega);
+        builder.HasIndex(t => new { t.Disciplina, t.Titulo })
             .IsUnique();
     }
 }

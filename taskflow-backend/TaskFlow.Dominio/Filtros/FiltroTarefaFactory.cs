@@ -10,12 +10,12 @@ public abstract class FiltroTarefaFactory
     {
         return ordenacao switch
         {
-            EnumOrdenacaoTarefa.PorData          => new OrdenacaoFactory(ordenacao.Value),
-            EnumOrdenacaoTarefa.PorPrioridade    => new OrdenacaoFactory(ordenacao.Value),
-            EnumOrdenacaoTarefa.PorTitulo        => new OrdenacaoFactory(ordenacao.Value),
-            EnumOrdenacaoTarefa.ApenasAtrasadas  => new FiltragemFactory(ordenacao.Value),
+            EnumOrdenacaoTarefa.PorData => new OrdenacaoFactory(ordenacao.Value),
+            EnumOrdenacaoTarefa.PorPrioridade => new OrdenacaoFactory(ordenacao.Value),
+            EnumOrdenacaoTarefa.PorTitulo => new OrdenacaoFactory(ordenacao.Value),
+            EnumOrdenacaoTarefa.ApenasAtrasadas => new FiltragemFactory(ordenacao.Value),
             EnumOrdenacaoTarefa.ApenasConcluidas => new FiltragemFactory(ordenacao.Value),
-            _                                    => null
+            _ => null
         };
     }
 }
