@@ -131,27 +131,18 @@ export default function TarefaCard({
         </span>
 
         <div className="card-acoes">
-          {status === 'Pendente' && (
+          {(status === 'Pendente' || status === 'Pausada') && (
             <>
-              <button className="btn-acao btn-pausar" onClick={() => onPausar(tarefa.id)} title="Pausar">
-                ⏸ Pausar
-              </button>
-              <button className="btn-acao btn-concluir" onClick={() => onConcluir(tarefa.id)} title="Concluir">
-                ✅ Concluir
-              </button>
-              <button className="btn-acao btn-editar" onClick={() => onEditar(tarefa)} title="Editar">
-                ✏️
-              </button>
-              <button className="btn-acao btn-excluir" onClick={() => onExcluir(tarefa.id)} title="Excluir">
-                🗑️
-              </button>
-            </>
-          )}
-          {status === 'Pausada' && (
-            <>
-              <button className="btn-acao btn-retomar" onClick={() => onRetomar(tarefa.id)} title="Retomar">
-                ▶ Retomar
-              </button>
+              {/* Só o primeiro botão muda entre Pendente e Pausada; os outros três são iguais. */}
+              {status === 'Pendente' ? (
+                <button className="btn-acao btn-pausar" onClick={() => onPausar(tarefa.id)} title="Pausar">
+                  ⏸ Pausar
+                </button>
+              ) : (
+                <button className="btn-acao btn-retomar" onClick={() => onRetomar(tarefa.id)} title="Retomar">
+                  ▶ Retomar
+                </button>
+              )}
               <button className="btn-acao btn-concluir" onClick={() => onConcluir(tarefa.id)} title="Concluir">
                 ✅ Concluir
               </button>
