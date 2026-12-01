@@ -76,3 +76,6 @@ await using (var scope = app.Services.CreateAsyncScope())
 }
 
 app.Run();
+
+// Torna a classe Program visível para os testes de integração (WebApplicationFactory).
+public partial class Program { }
