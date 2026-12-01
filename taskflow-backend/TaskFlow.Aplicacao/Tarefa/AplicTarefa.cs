@@ -103,56 +103,29 @@ public sealed class TarefaAplic : ITarefaAplic
         return true;
     }
 
-    public async Task<TarefaDto?> PausarAsync(int id, CancellationToken cancellationToken = default)
+    public Task<TarefaDto?> PausarAsync(int id, CancellationToken cancellationToken = default)
     {
-        var tarefa = await _tarefaRep.ObterPorIdAsync(id, cancellationToken);
-        if (tarefa is null)
-        {
-            return null;
-        }
-
-        _tarefaServ.Pausar(tarefa);
-        _tarefaRep.Atualizar(tarefa);
-        await _tarefaRep.SalvarAlteracoesAsync(cancellationToken);
-
-        _gerenciadorNotificacoes.Notificar(tarefa, EventoTarefa.Pausada);
-
-        return _mapperTarefa.Mapear(tarefa);
+        return TransicionarAsync(id, _tarefaServ.Pausar, EventoTarefa.Pausada, cancellationToken);
     }
 
-    public async Task<TarefaDto?> RetomarAsync(int id, CancellationToken cancellationToken = default)
+    public Task<TarefaDto?> RetomarAsync(int id, CancellationToken cancellationToken = default)
     {
-        var tarefa = await _tarefaRep.ObterPorIdAsync(id, cancellationToken);
-        if (tarefa is null)
-        {
-            return null;
-        }
-
-        _tarefaServ.Retomar(tarefa);
-        _tarefaRep.Atualizar(tarefa);
-        await _tarefaRep.SalvarAlteracoesAsync(cancellationToken);
-
-        return _mapperTarefa.Mapear(tarefa);
+        return TransicionarAsync(id, _tarefaServ.Retomar, eventoNotificado: null, cancellationToken);
     }
 
-    public async Task<TarefaDto?> ConcluirAsync(int id, CancellationToken cancellationToken = default)
+    public Task<TarefaDto?> ConcluirAsync(int id, CancellationToken cancellationToken = default)
     {
-        var tarefa = await _tarefaRep.ObterPorIdAsync(id, cancellationToken);
-        if (tarefa is null)
-        {
-            return null;
-        }
-
-        _tarefaServ.Concluir(tarefa);
-        _tarefaRep.Atualizar(tarefa);
-        await _tarefaRep.SalvarAlteracoesAsync(cancellationToken);
-
-        _gerenciadorNotificacoes.Notificar(tarefa, EventoTarefa.Concluida);
-
-        return _mapperTarefa.Mapear(tarefa);
+        return TransicionarAsync(id, _tarefaServ.Concluir, EventoTarefa.Concluida, cancellationToken);
     }
 
-    public async Task<TarefaDto?> ReabrirAsync(int id, CancellationToken cancellationToken = default)
+    public Task<TarefaDto?> ReabrirAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return TransicionarAsync(id, _tarefaServ.Reabrir, eventoNotificado: null, cancellationToken);
+    }
+
+    // Passos comuns às quatro transições de status. Só Pausar e Concluir
+    // notificam (comportamento original); por isso o evento é opcional.
+    private async Task<TarefaDto?> TransicionarAsync(int id, Action<Tarefa> aplicarTransicao, EventoTarefa? eventoNotificado, CancellationToken cancellationToken)
     {
         var tarefa = await _tarefaRep.ObterPorIdAsync(id, cancellationToken);
         if (tarefa is null)
@@ -160,9 +133,14 @@ public sealed class TarefaAplic : ITarefaAplic
             return null;
         }
 
-        _tarefaServ.Reabrir(tarefa);
+        aplicarTransicao(tarefa);
         _tarefaRep.Atualizar(tarefa);
         await _tarefaRep.SalvarAlteracoesAsync(cancellationToken);
+
+        if (eventoNotificado is not null)
+        {
+            _gerenciadorNotificacoes.Notificar(tarefa, eventoNotificado.Value);
+        }
 
         return _mapperTarefa.Mapear(tarefa);
     }
