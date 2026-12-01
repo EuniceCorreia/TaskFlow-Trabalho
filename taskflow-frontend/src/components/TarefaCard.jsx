@@ -41,7 +41,7 @@ export default function TarefaCard({
 
   useEffect(() => {
     if (!paletaAberta) return;
-    const fechar = (e) => {
+    const fechar = e => {
       if (paletaRef.current && !paletaRef.current.contains(e.target)) {
         setPaletaAberta(false);
       }
@@ -73,9 +73,8 @@ export default function TarefaCard({
         left: `${posicao?.x || 0}px`,
         top: `${posicao?.y || 0}px`,
       }}
-      onPointerDown={(e) => onPointerDown(tarefa.id, e)}
+      onPointerDown={e => onPointerDown(tarefa.id, e)}
     >
-
       <div className="card-header">
         <span className="card-disciplina">📚 {tarefa.disciplina}</span>
         <h3 className={`card-titulo ${concluida ? 'riscado' : ''}`}>{tarefa.titulo}</h3>
@@ -86,9 +85,7 @@ export default function TarefaCard({
         {vencida && <span className="badge-vencida">Vencida</span>}
       </span>
 
-      {tarefa.descricao && (
-        <p className="card-descricao">{tarefa.descricao}</p>
-      )}
+      {tarefa.descricao && <p className="card-descricao">{tarefa.descricao}</p>}
 
       <div className="card-paleta" ref={paletaRef} aria-label="Cores do sticky note">
         <button
@@ -97,8 +94,11 @@ export default function TarefaCard({
           style={{ backgroundColor: corSticknote || '#e0e0e0' }}
           title="Mudar cor"
           aria-label="Abrir paleta de cores"
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={(e) => { e.stopPropagation(); setPaletaAberta(a => !a); }}
+          onPointerDown={e => e.stopPropagation()}
+          onClick={e => {
+            e.stopPropagation();
+            setPaletaAberta(a => !a);
+          }}
         />
         {paletaAberta && (
           <div className="card-paleta-opcoes">
@@ -110,8 +110,12 @@ export default function TarefaCard({
                 style={{ backgroundColor: corOpcao.valor }}
                 title={corOpcao.nome}
                 aria-label={`Mudar cor para ${corOpcao.nome}`}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={(e) => { e.stopPropagation(); onCorChange(tarefa.id, corOpcao.valor); setPaletaAberta(false); }}
+                onPointerDown={e => e.stopPropagation()}
+                onClick={e => {
+                  e.stopPropagation();
+                  onCorChange(tarefa.id, corOpcao.valor);
+                  setPaletaAberta(false);
+                }}
               />
             ))}
           </div>
@@ -120,7 +124,7 @@ export default function TarefaCard({
 
       <div className="card-footer">
         <span
-          className={`card-data ${(dataPassou || venceHoje) ? 'data-com-aviso' : ''} ${dataPassou ? 'data-vencida' : ''} ${venceHoje ? 'data-hoje' : ''}`}
+          className={`card-data ${dataPassou || venceHoje ? 'data-com-aviso' : ''} ${dataPassou ? 'data-vencida' : ''} ${venceHoje ? 'data-hoje' : ''}`}
           data-aviso={dataPassou ? 'A data desta tarefa ja passou.' : venceHoje ? 'Esta tarefa vence hoje.' : undefined}
         >
           {dataPassou ? '⚠️' : '📅'} {new Date(tarefa.dataEntrega).toLocaleDateString('pt-BR')}

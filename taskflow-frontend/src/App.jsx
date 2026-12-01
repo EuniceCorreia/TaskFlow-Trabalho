@@ -5,9 +5,9 @@ import TarefaForm from './components/TarefaForm';
 
 const POSICOES_TAREFAS_KEY = 'taskflow-posicoes-tarefas';
 const CORES_TAREFAS_KEY = 'taskflow-cores-tarefas';
-const CARD_TAMANHO = 240;  // largura
-const CARD_ALTURA  = 310;  // altura estimada máxima (cards têm min-height 240 + conteúdo)
-const CARD_ESPACO  = 18;
+const CARD_TAMANHO = 240; // largura
+const CARD_ALTURA = 310; // altura estimada máxima (cards têm min-height 240 + conteúdo)
+const CARD_ESPACO = 18;
 
 const FILTROS = [
   { label: '📋 Todas', value: '' },
@@ -90,7 +90,6 @@ function calcularPosicaoLivre(posicoesAtuais, larguraPainel) {
   return calcularPosicaoInicial(ocupadas.length, larguraPainel);
 }
 
-
 export default function App() {
   const [tarefas, setTarefas] = useState([]);
   const [filtro, setFiltro] = useState('');
@@ -109,7 +108,8 @@ export default function App() {
   const deslocamentoArrasteRef = useRef({ x: 0, y: 0 });
 
   const carregar = useCallback(() => {
-    return api.listar(filtro || undefined, ordenacao || undefined)
+    return api
+      .listar(filtro || undefined, ordenacao || undefined)
       .then(dados => {
         setTarefas(dados);
         setErro('');
@@ -131,7 +131,9 @@ export default function App() {
     setNotificacoes(prev => [...novas, ...prev].slice(0, 6));
   }, []);
 
-  useEffect(() => { carregar(); }, [carregar]);
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
 
   useEffect(() => {
     atualizarNotificacoes();
@@ -157,7 +159,7 @@ export default function App() {
         const proximas = { ...atuais };
         let mudou = false;
 
-        tarefas.forEach((tarefa) => {
+        tarefas.forEach(tarefa => {
           const id = String(tarefa.id);
           if (!proximas[id]) {
             proximas[id] = calcularPosicaoLivre(proximas, larguraPainel);
@@ -224,24 +226,53 @@ export default function App() {
   }
 
   async function handlePausar(id) {
-    try { await api.pausar(id); carregar(); atualizarNotificacoes(); } catch { setErro('Erro ao pausar.'); }
+    try {
+      await api.pausar(id);
+      carregar();
+      atualizarNotificacoes();
+    } catch {
+      setErro('Erro ao pausar.');
+    }
   }
 
   async function handleRetomar(id) {
-    try { await api.retomar(id); carregar(); atualizarNotificacoes(); } catch { setErro('Erro ao retomar.'); }
+    try {
+      await api.retomar(id);
+      carregar();
+      atualizarNotificacoes();
+    } catch {
+      setErro('Erro ao retomar.');
+    }
   }
 
   async function handleConcluir(id) {
-    try { await api.concluir(id); carregar(); atualizarNotificacoes(); } catch { setErro('Erro ao concluir.'); }
+    try {
+      await api.concluir(id);
+      carregar();
+      atualizarNotificacoes();
+    } catch {
+      setErro('Erro ao concluir.');
+    }
   }
 
   async function handleReabrir(id) {
-    try { await api.reabrir(id); carregar(); atualizarNotificacoes(); } catch { setErro('Erro ao reabrir.'); }
+    try {
+      await api.reabrir(id);
+      carregar();
+      atualizarNotificacoes();
+    } catch {
+      setErro('Erro ao reabrir.');
+    }
   }
 
   async function handleExcluir(id) {
     if (!confirm('Tem certeza que deseja excluir esta tarefa?')) return;
-    try { await api.excluir(id); carregar(); } catch { setErro('Erro ao excluir.'); }
+    try {
+      await api.excluir(id);
+      carregar();
+    } catch {
+      setErro('Erro ao excluir.');
+    }
   }
 
   function dispensarNotificacao(id) {
@@ -286,7 +317,7 @@ export default function App() {
   const concluidas = tarefas.filter(t => t.status === 'Concluida').length;
   const alturaPainel = Math.max(
     420,
-    ...tarefas.map(tarefa => (posicoes[String(tarefa.id)]?.y || 0) + CARD_ALTURA + CARD_ESPACO)
+    ...tarefas.map(tarefa => (posicoes[String(tarefa.id)]?.y || 0) + CARD_ALTURA + CARD_ESPACO),
   );
 
   return (
@@ -339,7 +370,9 @@ export default function App() {
             title="Ordenar tarefas"
           >
             {ORDENACOES.map(o => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
             ))}
           </select>
         </div>
@@ -382,20 +415,16 @@ export default function App() {
         )}
       </main>
 
-      {mostrarForm && (
-        <TarefaForm
-          tarefaEditando={tarefaEditando}
-          onSalvar={handleSalvar}
-          onCancelar={fecharForm}
-        />
-      )}
+      {mostrarForm && <TarefaForm tarefaEditando={tarefaEditando} onSalvar={handleSalvar} onCancelar={fecharForm} />}
 
       {notificacoes.length > 0 && (
         <div className="notif-painel">
           {notificacoes.map(n => (
             <div key={n.id} className={`notif-item ${EVENTO_ESTILO[n.evento] || 'notif-info'}`}>
               <span className="notif-mensagem">{n.mensagem}</span>
-              <button className="notif-fechar" onClick={() => dispensarNotificacao(n.id)}>✕</button>
+              <button className="notif-fechar" onClick={() => dispensarNotificacao(n.id)}>
+                ✕
+              </button>
             </div>
           ))}
         </div>

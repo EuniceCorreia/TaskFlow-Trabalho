@@ -16,7 +16,7 @@ public sealed class TarefaRep : ITarefaRep
 
     public Task<Tarefa?> ObterPorIdAsync(int id, CancellationToken cancellationToken = default)
     {
-        return _context.Tarefas.FirstOrDefaultAsync( t => t.Id == id, cancellationToken);
+        return _context.Tarefas.FirstOrDefaultAsync(t => t.Id == id, cancellationToken);
     }
 
     public async Task<IReadOnlyList<Tarefa>> ListarAsync(EnumStatusTarefa? status, CancellationToken cancellationToken = default)
@@ -25,17 +25,17 @@ public sealed class TarefaRep : ITarefaRep
 
         query = status switch
         {
-            EnumStatusTarefa.Pendente => query.Where( t => t.Status == EnumStatusTarefa.Pendente),
-            EnumStatusTarefa.Pausada => query.Where( t => t.Status == EnumStatusTarefa.Pausada),
-            EnumStatusTarefa.Concluida => query.Where( t => t.Status == EnumStatusTarefa.Concluida),
+            EnumStatusTarefa.Pendente => query.Where(t => t.Status == EnumStatusTarefa.Pendente),
+            EnumStatusTarefa.Pausada => query.Where(t => t.Status == EnumStatusTarefa.Pausada),
+            EnumStatusTarefa.Concluida => query.Where(t => t.Status == EnumStatusTarefa.Concluida),
             _ => query
         };
 
         return await query
-            .OrderBy( t => t.Status == EnumStatusTarefa.Concluida)
-            .ThenBy( t => t.DataEntrega)
-            .ThenByDescending( t => t.Prioridade)
-            .ThenBy( t => t.Disciplina)
+            .OrderBy(t => t.Status == EnumStatusTarefa.Concluida)
+            .ThenBy(t => t.DataEntrega)
+            .ThenByDescending(t => t.Prioridade)
+            .ThenBy(t => t.Disciplina)
             .ToListAsync(cancellationToken);
     }
 
@@ -61,7 +61,7 @@ public sealed class TarefaRep : ITarefaRep
 
         return _context.Tarefas
             .AsNoTracking()
-            .AnyAsync( t => t.Titulo.ToUpper() == tituloNormalizado &&
+            .AnyAsync(t => t.Titulo.ToUpper() == tituloNormalizado &&
                             t.Disciplina.ToUpper() == disciplinaNormalizada &&
                             (!ignorarId.HasValue || t.Id != ignorarId.Value),
                             cancellationToken);
