@@ -9,6 +9,12 @@ const CARD_TAMANHO = 240; // largura
 const CARD_ALTURA = 310; // altura estimada máxima (cards têm min-height 240 + conteúdo)
 const CARD_ESPACO = 18;
 
+// Limites do mural e das notificações.
+const MAX_TENTATIVAS_POSICAO = 500; // posições testadas para encaixar um cartão novo sem sobrepor outro
+const INTERVALO_NOTIFICACOES_MS = 8000; // de quanto em quanto tempo as notificações são buscadas (8 s)
+const MAX_NOTIFICACOES = 6; // quantas notificações ficam visíveis no painel
+const ALTURA_MINIMA_PAINEL = 420; // altura mínima do mural, em pixels
+
 const FILTROS = [
   { label: '📋 Todas', value: '' },
   { label: '⏳ Pendentes', value: 'Pendente' },
@@ -78,7 +84,7 @@ function calcularPosicaoLivre(posicoesAtuais, larguraPainel) {
   const colunas = Math.max(1, Math.floor((larguraPainel + CARD_ESPACO) / (CARD_TAMANHO + CARD_ESPACO)));
   const ocupadas = Object.values(posicoesAtuais).filter(Boolean);
 
-  for (let tentativa = 0; tentativa < 500; tentativa += 1) {
+  for (let tentativa = 0; tentativa < MAX_TENTATIVAS_POSICAO; tentativa += 1) {
     const candidata = calcularPosicaoInicial(tentativa, larguraPainel);
     const foraDoPainel = candidata.x + CARD_TAMANHO > larguraPainel && colunas > 1;
 
@@ -128,7 +134,7 @@ export default function App() {
     const novas = dados.filter(n => !notifVistaRef.current.has(n.id));
     if (novas.length === 0) return;
     novas.forEach(n => notifVistaRef.current.add(n.id));
-    setNotificacoes(prev => [...novas, ...prev].slice(0, 6));
+    setNotificacoes(prev => [...novas, ...prev].slice(0, MAX_NOTIFICACOES));
   }, []);
 
   useEffect(() => {
@@ -137,7 +143,7 @@ export default function App() {
 
   useEffect(() => {
     atualizarNotificacoes();
-    const intervalo = setInterval(atualizarNotificacoes, 8000);
+    const intervalo = setInterval(atualizarNotificacoes, INTERVALO_NOTIFICACOES_MS);
     return () => clearInterval(intervalo);
   }, [atualizarNotificacoes]);
 
@@ -316,7 +322,7 @@ export default function App() {
   const pendentes = tarefas.filter(t => t.status === 'Pendente' || t.status === 'Pausada').length;
   const concluidas = tarefas.filter(t => t.status === 'Concluida').length;
   const alturaPainel = Math.max(
-    420,
+    ALTURA_MINIMA_PAINEL,
     ...tarefas.map(tarefa => (posicoes[String(tarefa.id)]?.y || 0) + CARD_ALTURA + CARD_ESPACO),
   );
 
