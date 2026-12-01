@@ -42,8 +42,9 @@ O objetivo e melhorar a qualidade interna do TaskFlow **sem alterar o comportame
 | Entrega | Conteudo | Documento |
 |---|---|---|
 | 01 | Dossie e diagnostico inicial: baseline, catalogo de smells e plano de refatoracao | [docs/Entrega 01 Dossiê e diagnóstico inicial.md](docs/Entrega%2001%20Dossi%C3%AA%20e%20diagn%C3%B3stico%20inicial.md) |
+| 02 | Refatoracoes, testes, ferramentas, arquitetura e repositorio (6 documentos, um por bloco da apresentacao) | [docs/README.md](docs/README.md) |
 
-As saidas originais das ferramentas usadas no baseline estao na pasta [`baseline/`](baseline/).
+As saidas originais das ferramentas usadas no baseline estao na pasta [`baseline/`](baseline/). As mudancas feitas a partir da versao original estao no [CHANGELOG.md](CHANGELOG.md).
 
 ### Baseline (versao original)
 
@@ -69,37 +70,59 @@ Foram catalogados **35 smells** (20 no backend e 15 no frontend), 6 deles de imp
 - **S21**: `App.jsx` como *God Component* (405 linhas, 58 funcoes)
 - **S26**: polling de `/api/notificacoes`, endpoint que nao existe no backend
 
-O catalogo completo (ID, smell, categoria, arquivo:linha e impacto) esta no dossie da Entrega 01.
+O catalogo completo (ID, smell, categoria, arquivo:linha e impacto) esta no dossie da Entrega 01. A classificacao nas categorias do Topico 10 e a situacao de cada smell estao em [docs/01-analise-de-smells.md](docs/01-analise-de-smells.md).
 
-### Plano de Refatoracao
+### Refatoracoes (Entrega 02)
 
-| PR | Foco |
-|---|---|
-| 0 | Infra de qualidade: `.editorconfig`, analisadores .NET, Prettier, Husky, job de backend no CI |
-| 1-2 | Testes de caracterizacao do backend (xUnit) e dos componentes do frontend |
-| 3-8 | Backend: nomes e organizacao, objeto de parametros, invariantes na entidade, transicoes sem duplicacao, remocao do *Middle Man*, strategies e repositorio |
-| 9-11 | Frontend: cliente HTTP unico, divisao do `App.jsx` em hooks e componentes, simplificacao do `TarefaCard` |
-| 12 | Configuracao e relatorio final com as metricas antes e depois |
+O plano da Entrega 01 foi reduzido ao minimo que atende aos requisitos: uma refatoracao por PR, 2 PRs por integrante e 5 dos 6 grupos de tecnicas.
+
+| PR | Smell | Tecnica (grupo) | Autora | Situacao |
+|---|---|---|---|---|
+| [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1) | — | Infraestrutura de qualidade | Eunice | mesclado |
+| [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2) | S01 | Extract Method (Composing Methods) | Eunice | mesclado |
+| [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3) | S05 (e S06) | Remove Middle Man (Moving Features Between Objects) | Eunice | mesclado |
+| [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4) | S27 | Extract Method (Composing Methods) | Maria | mesclado |
+| [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5) | S08 | Extract Superclass (Dealing with Generalization) | Maria | mesclado |
+| [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6) | S25 | Replace Magic Number with Symbolic Constant (Organizing Data) | Vitoria | mesclado |
+| [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7) | S29 | Consolidate Duplicate Conditional Fragments (Simplifying Conditional Expressions) | Vitoria | mesclado |
+
+Com o S05, a **Facade** aplicada na disciplina de Design Patterns foi removida: ela so repassava chamadas para a `TarefaAplic`. A secao "Projeto Final 02" abaixo descreve o projeto como era naquela disciplina; a Facade original continua na tag `v0-original`.
+
+### Resultados
+
+| Metrica | Original | Final na `main` (01/12/2026) |
+|---|---|---|
+| Testes do backend | 0 | 36 |
+| Cobertura de linhas do backend | 0% | 88,11% (sem o codigo gerado pelo compilador) |
+| Testes do frontend | 27 | 43 |
+| Cobertura de linhas do frontend | 45,77% | 56,37% |
+| Avisos do build do backend (`dotnet build`) | 10 | 9 (3 `CS8618` e 6 `NU1903`, ja contando o projeto de testes) |
+| Smells eliminados | 0 | 7 de 35 |
+
+Detalhes em [docs/02-cobertura-de-testes.md](docs/02-cobertura-de-testes.md).
 
 ### Ferramentas
 
 | Finalidade | Backend | Frontend |
 |---|---|---|
-| Linter | Roslyn analyzers, SonarAnalyzer.CSharp | ESLint |
-| Formatador | `dotnet format` + `.editorconfig` | Prettier |
-| Testes | xUnit, NSubstitute, `WebApplicationFactory` | Vitest + Testing Library |
-| Cobertura | coverlet + ReportGenerator | `@vitest/coverage-v8` |
-| CI | GitHub Actions + SonarQube Cloud | GitHub Actions + SonarQube Cloud |
+| Linter / formatador | `dotnet format` + `.editorconfig` | ESLint + Prettier |
+| Testes | xUnit + `WebApplicationFactory` | Vitest + Testing Library |
+| Cobertura | coverlet (`coverlet.runsettings`) | `@vitest/coverage-v8` |
+| CI | GitHub Actions (`quality.yml`) | GitHub Actions (`quality.yml`) |
 | Hooks | Husky + lint-staged + commitlint | Husky + lint-staged + commitlint |
-| IA | Claude (Anthropic), com revisao humana obrigatoria e registro de uso em cada PR | idem |
+| IA | Claude (Anthropic), Gemini (Google) e ChatGPT (OpenAI), com revisao humana obrigatoria e registro de uso em cada PR e em [docs/03-ferramentas.md](docs/03-ferramentas.md) | idem |
+
+Versoes e configuracoes em [docs/03-ferramentas.md](docs/03-ferramentas.md).
 
 ### Fora do Escopo
 
-A pipeline DevSecOps (workflow, Dockerfiles, manifests k8s), o `index.css`, trocas de tecnologia, novas funcionalidades e atualizacoes de dependencias vulneraveis nao fazem parte da refatoracao.
+Os demais smells (justificados em [docs/01-analise-de-smells.md](docs/01-analise-de-smells.md)), o `index.css`, trocas de tecnologia, novas funcionalidades e atualizacoes de dependencias vulneraveis nao fazem parte da refatoracao. A pipeline DevSecOps foi removida do CI nesta entrega (ver abaixo).
 
 ---
 
 ## Projeto DevOps: Pipeline DevSecOps
+
+> **Nota (Entrega 02 de Refatoracao):** o workflow `devsecops.yml` descrito nesta secao foi removido do CI no [PR #1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1), porque o Sonar e o Trivy falhavam por motivos externos a refatoracao. O CI atual e o `quality.yml`. A pipeline original continua na tag [`v0-original`](https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/v0-original); os Dockerfiles e os manifests `k8s/` continuam no repositorio.
 
 Nesta etapa o codigo do TaskFlow foi mantido e o foco passou a ser a entrega automatizada. Foi construida uma pipeline no GitHub Actions que leva o codigo do commit ate o cluster kind, com analise de qualidade (SonarQube) e de seguranca (Trivy) bloqueando o deploy quando encontram problemas.
 
