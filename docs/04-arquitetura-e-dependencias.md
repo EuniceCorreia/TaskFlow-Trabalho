@@ -105,7 +105,7 @@ flowchart LR
 - **S05:** a `TarefaFacade` e a `ITarefaFacade` saíram (PR #3). O controller passou a falar direto com a `ITarefaAplic`.
 - **S01:** dentro da `TarefaAplic`, as 4 transições passaram a usar o método `TransicionarAsync` (PR #2).
 - **Testes:** o projeto `TaskFlow.Testes` é novo.
-- ⏳ **S08:** os DTOs vão ganhar a classe base `TarefaDadosDto`. A mudança é interna à pasta `DTOs` e não altera as dependências.
+- **S08:** os DTOs `TarefaCriarDto` e `TarefaAtualizarDto` passaram a herdar da classe abstrata `TarefaDadosDto` (PR #5). A mudança é interna à pasta `DTOs` e não altera as dependências entre projetos.
 
 ### 2.3 Frontend (estrutura igual antes e depois)
 
@@ -118,7 +118,7 @@ flowchart TD
     API -->|fetch| BACK[(API /api/tarefas)]
 ```
 
-As refatorações do frontend (S27, S25 e S29) mudam o código **dentro** dos arquivos, não as dependências entre eles.
+As refatorações do frontend (S27 no PR #4, S25 no PR #6 e S29 no PR #7) mudaram o código **dentro** dos arquivos, não as dependências entre eles.
 
 ## 3. Direção das dependências e dependências circulares
 
@@ -163,7 +163,7 @@ A mudança aparece **dentro** da API:
 |---|---|---|
 | Remoção da Facade (padrão aplicado na disciplina de Design Patterns) | #3 | ✅ Feito. A Facade original continua na tag `v0-original`; o README e o dossiê ainda citam o padrão como parte da história do projeto |
 | Projeto de testes `TaskFlow.Testes` | #2 e #3 | ✅ Feito |
-| Classe base dos DTOs | S08 | ⏳ pendente |
+| Classe base dos DTOs (`TarefaDadosDto`) | #5 | ✅ Feito |
 | Divisão do `App.jsx` em hooks e componentes (S21) | — | Não feito: fora do escopo mínimo |
 | Validação dentro da entidade (S10) e objeto de parâmetros (S07) | — | Não feito: risco médio ou alto |
 
@@ -171,6 +171,7 @@ A mudança aparece **dentro** da API:
 
 - Remoção da Facade: [PR #3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3), commit `c5ad24e`
 - `TransicionarAsync`: [PR #2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2), commit `ebf02ac`
+- Classe base dos DTOs: [PR #5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5), commit `15c8c51`
 - Facade original: https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/v0-original/taskflow-backend/TaskFlow.API/Facade
 - Referências entre projetos: arquivos `taskflow-backend/*/*.csproj`
 - Revisão que pediu o registro da remoção da Facade na documentação: comentário da Maria no PR #3

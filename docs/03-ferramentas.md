@@ -61,8 +61,18 @@ A pipeline original continua na tag `v0-original`.
 
 | Ferramenta | Modelo | Quem usou | Para quê |
 |---|---|---|---|
-| Claude Code | Claude Opus 5.5 (Anthropic) | Eunice | Diagnóstico, configuração das ferramentas, testes e refatorações do S01 e do S05, guias passo a passo das integrantes e esta documentação |
-| GitHub Copilot no VS Code | Copilot (modo Agent) | Maria e Vitoria | Aplicar nos arquivos o código das refatorações S27, S08, S25 e S29 (testado antes pela equipe) e explicar o código para a apresentação |
+| Claude Code | Claude Opus 5.5 (Anthropic) | Eunice | Diagnóstico; configuração das ferramentas; testes e refatorações do S01 e do S05; código das refatorações S27, S08, S25 e S29 e dos testes do `TarefaCard`, entregue às integrantes em guias passo a passo depois de testado localmente; redação de comentários de revisão; medições e esta documentação |
+| Gemini no VS Code | Gemini (Google) | Maria e Vitoria | Aplicar nos arquivos o código dos guias (S27, S08, S25 e S29) e explicar o código para a apresentação |
+| ChatGPT | ChatGPT (OpenAI) | Eunice | Primeira versão das revisões dos PRs #5 e #7, depois refeita (ver abaixo) |
+
+### IA nas revisões de código
+
+A especificação proíbe simular revisões humanas. Por isso, registramos exatamente onde a IA participou:
+
+- **Quem revisou e aprovou foi sempre a integrante**, na própria conta: ela leu o diff, conferiu o comentário e decidiu aprovar.
+- **Alguns comentários de revisão e respostas foram redigidos com ajuda de IA** (Claude), a partir do código do PR, e publicados pela integrante depois de lidos.
+- **As respostas, a resolução das conversas e o merge dos PRs #1, #2 e #3**, e **as revisões da Eunice nos PRs #5 e #7**, foram publicados pelo Claude Code no navegador, **na conta da Eunice e com autorização explícita dela** a cada ação. Nenhuma ação foi feita nas contas da Maria e da Vitoria.
+- **A primeira revisão da Eunice nos PRs #5 e #7** foi feita com ChatGPT. Ela saiu fora do padrão pedido: no #5, só uma aprovação com o texto "."; no #7, um texto geral sem comentário em linha. A revisão foi refeita com um comentário `[não bloqueante]` numa linha do código, e a autora respondeu e resolveu a conversa antes do merge. A aprovação antiga continua visível no histórico dos dois PRs.
 
 ### Processo de revisão humana
 
@@ -77,8 +87,23 @@ A pipeline original continua na tag `v0-original`.
 | [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1) | Configurações e workflow | Maria: aprovado |
 | [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2) | Testes e refatoração do S01 | Vitoria: aprovado |
 | [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3) | Testes de integração e refatoração do S05 | Maria: aprovado |
-| ⏳ S27, S08 | Refatorações aplicadas com Copilot | Pendente (Vitoria e Eunice) |
-| ⏳ S25, S29 | Refatorações e testes aplicados com Copilot | Pendente (Maria e Eunice) |
+| [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4) | Refatoração do S27 (guia com Claude, aplicada com Gemini) | Vitoria: aprovado |
+| [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5) | Refatoração do S08 (guia com Claude, aplicada com Gemini) | Eunice: aprovado |
+| [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6) | Refatoração do S25 (guia com Claude, aplicada com Gemini) | Maria: aprovado |
+| [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7) | Testes e refatoração do S29 (guia com Claude, aplicados com Gemini) | Eunice: aprovado |
+
+### Código original, sugerido, aplicado e aprovado
+
+| Versão | Onde está |
+|---|---|
+| Código original | Tag [`v0-original`](https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/v0-original) e branch `original` |
+| Código sugerido pela IA | Seção "Uso de IA" de cada PR (o que foi sugerido e o que foi descartado) e o trecho "Depois" de cada smell em [01 – Análise de smells](01-analise-de-smells.md) |
+| Código aplicado | Commits de cada PR (aba *Files changed*) |
+| Código revisado e aprovado | Estado do PR no merge, com a aprovação da revisora e a conversa resolvida |
+
+Em todas as refatorações, o código aplicado é igual ao sugerido, exceto pelas partes que a própria seção "Uso de IA" lista como descartadas.
+
+**Limitação nas descrições dos PRs.** Nos PRs #4 e #5, a seção "Uso de IA" cita só o Claude; o uso do Gemini pela Maria está registrado apenas neste documento. Nos PRs #6 e #7, os trechos "Antes" e "Depois" perderam a formatação de bloco de código ao serem colados; o código exato de cada mudança está na aba *Files changed* de cada PR e na seção 4 de [01 – Análise de smells](01-analise-de-smells.md).
 
 ## 6. Limitações encontradas
 
@@ -96,9 +121,10 @@ A pipeline original continua na tag `v0-original`.
 - Configuração das ferramentas: [PR #1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1), commits `16b757e` e `fe0f776`
 - Formatação do código existente: commit `b82be7c`
 - Execuções do CI: https://github.com/EuniceCorreia/TaskFlow-Trabalho/actions/workflows/quality.yml
-- Seções "Uso de IA" de cada PR: [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1), [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2), [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3)
+- Seções "Uso de IA" de cada PR: [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1), [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2), [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3), [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4), [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5), [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6), [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7)
+- Revisões refeitas da Eunice: comentário na linha 8 do `TarefaDadosDto.cs` no [PR #5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5) e na linha 137 do `TarefaCard.jsx` no [PR #7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7)
 - Revisão que apontou o Node.js 20: comentário da Maria no PR #1, arquivo `.github/workflows/quality.yml`
 
 ## Roteiro de 1 minuto
 
-"O lint e a formatação rodam em duas etapas. A primeira é o hook de pre-commit, com Husky e lint-staged, que roda o ESLint e o Prettier no frontend e o `dotnet format` no backend. A segunda é o CI no GitHub Actions. As mensagens de commit seguem Conventional Commits, validadas pelo commitlint no hook `commit-msg` e no CI. Os testes rodam no CI com cobertura: Vitest no frontend, xUnit no backend. Usamos IA, o Claude e o Copilot, sempre declarada na seção 'Uso de IA' de cada PR, e todo código passa pela revisão e aprovação de outra integrante antes do merge."
+"O lint e a formatação rodam em duas etapas. A primeira é o hook de pre-commit, com Husky e lint-staged, que roda o ESLint e o Prettier no frontend e o `dotnet format` no backend. A segunda é o CI no GitHub Actions. As mensagens de commit seguem Conventional Commits, validadas pelo commitlint no hook `commit-msg` e no CI. Os testes rodam no CI com cobertura: Vitest no frontend, xUnit no backend. Usamos IA: o Claude para o diagnóstico, o código e a documentação, o Gemini para aplicar e entender o código no VS Code, e o ChatGPT numa primeira versão de duas revisões, que foi refeita. Tudo está declarado na seção 'Uso de IA' de cada PR e neste documento, e todo código passou pela revisão e aprovação de outra integrante antes do merge."

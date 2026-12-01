@@ -32,7 +32,7 @@ dotnet restore taskflow-backend/TaskFlow.sln
 
 O `npm install` na raiz ativa os hooks: a partir dele, todo commit passa pelo lint, pela formatação e pela validação da mensagem.
 
-Para guias detalhados, há os passo a passo usados pelas integrantes, fora do repositório: PowerShell no Windows, e VS Code com Copilot no Windows e no Mac.
+Para guias detalhados, há os passo a passo usados pelas integrantes, fora do repositório: PowerShell no Windows, e VS Code no Windows e no Mac.
 
 ## 3. Execução
 
@@ -84,6 +84,7 @@ Decisões tomadas na Entrega 02, com o motivo de cada uma. Não foram escritos A
 - README: [../README.md](../README.md)
 - CHANGELOG: [../CHANGELOG.md](../CHANGELOG.md)
 - PRs com as decisões: [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1), [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2), [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3)
+- PRs de refatoração das integrantes: [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4), [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5), [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6), [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7)
 
 ## Roteiro de 1 minuto
 

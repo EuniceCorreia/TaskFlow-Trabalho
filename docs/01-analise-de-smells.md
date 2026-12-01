@@ -23,9 +23,8 @@ As **cinco categorias** do Tópico 10 têm ocorrências reais no código.
 
 ## 2. Tabela de todos os smells
 
-Situação em 01/12/2026:
+Situação em 01/12/2026, com os 6 PRs de refatoração mesclados:
 - ✅ **eliminado**: o PR foi mesclado na `main`;
-- ⏳ **pendente**: o PR está planejado (código já validado localmente), mas ainda não foi mesclado;
 - **remanescente**: fica para depois do trabalho, com justificativa na seção 5.
 
 | ID | Smell | Categoria (Tópico 10) | Arquivo:linha (original) | Impacto | Situação |
@@ -37,7 +36,7 @@ Situação em 01/12/2026:
 | S05 | Middle Man: a Facade só repassa chamadas | Couplers | `TaskFlow.API/Facade/TarefaFacade.cs:16-39` | Médio | ✅ PR [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3) |
 | S06 | Primitive Obsession + Switch: transições como `string` mágica resolvidas por `switch` | Object-Orientation Abusers | `TaskFlow.API/Facade/TarefaFacade.cs:41-51` | Médio | ✅ PR [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3) (eliminado junto com o S05) |
 | S07 | Long Parameter List / Data Clumps | Bloaters | `TaskFlow.Dominio/Tarefa/ServTarefa.cs:17,29,41` | Alto | Remanescente |
-| S08 | Duplicate Code: `TarefaCriarDto` e `TarefaAtualizarDto` idênticos | Dispensables | `TaskFlow.Aplicacao/DTOs/TarefaCriarDto.cs:5-12` | Baixo | ⏳ pendente (Maria) |
+| S08 | Duplicate Code: `TarefaCriarDto` e `TarefaAtualizarDto` idênticos | Dispensables | `TaskFlow.Aplicacao/DTOs/TarefaCriarDto.cs:5-12` | Baixo | ✅ PR [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5) |
 | S09 | `descricao.Trim()` sem checagem de null (HTTP 500) | Fora do catálogo (defeito) | `TaskFlow.Dominio/Tarefa/ServTarefa.cs:53` | Alto | Remanescente |
 | S10 | Feature Envy: validação da entidade no serviço | Couplers | `TaskFlow.Dominio/Tarefa/ServTarefa.cs:41-77` | Médio | Remanescente |
 | S11 | Lazy Class: `Pausar/Retomar/Concluir/Reabrir` do serviço só delegam | Dispensables | `TaskFlow.Dominio/Tarefa/ServTarefa.cs:79-85` | Baixo | Remanescente |
@@ -54,11 +53,11 @@ Situação em 01/12/2026:
 | S22 | Duplicate Code: 4 handlers de transição | Dispensables | `src/App.jsx:226-240` | Médio | Remanescente |
 | S23 | Duplicate Code: leitura e gravação de `localStorage` | Dispensables | `src/App.jsx:35-57` | Baixo | Remanescente |
 | S24 | Duplicate Code: cálculo de colunas | Dispensables | `src/App.jsx:60,78` | Baixo | Remanescente |
-| S25 | Magic Numbers: `500`, `8000`, `6`, `420` | Dispensables | `src/App.jsx:81,131,138,288` | Baixo | ⏳ pendente (Vitoria) |
+| S25 | Magic Numbers: `500`, `8000`, `6`, `420` | Dispensables | `src/App.jsx:81,131,138,288` | Baixo | ✅ PR [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6) |
 | S26 | Dead Code: polling de `/api/notificacoes` inexistente | Dispensables | `src/api/tarefas.js:13-21` | Alto | Remanescente |
-| S27 | Duplicate Code: `fetch` + `if (!res.ok) throw` repetido 8 vezes | Dispensables | `src/api/tarefas.js:23-70` | Médio | ⏳ pendente (Maria) |
+| S27 | Duplicate Code: `fetch` + `if (!res.ok) throw` repetido 8 vezes | Dispensables | `src/api/tarefas.js:23-70` | Médio | ✅ PR [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4) |
 | S28 | Long Parameter List: `TarefaCard` com 12 props | Bloaters | `src/components/TarefaCard.jsx:25-38` | Médio | Remanescente |
-| S29 | Duplicate Code: botões de Pendente e Pausada | Dispensables | `src/components/TarefaCard.jsx:130-161` | Médio | ⏳ pendente (Vitoria) |
+| S29 | Duplicate Code: botões de Pendente e Pausada | Dispensables | `src/components/TarefaCard.jsx:130-161` | Médio | ✅ PR [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7) |
 | S30 | Dead Code: `STATUS_MAP` numérico | Dispensables | `src/components/TarefaCard.jsx:23,61` | Baixo | Remanescente |
 | S31 | Duplicate Code: regra de vencimento recalculada na view | Dispensables | `src/components/TarefaCard.jsx:55-64,85` | Médio | Remanescente |
 | S32 | Opção `ApenasConcluidas` ausente no seletor | Change Preventers | `src/App.jsx:19-25` | Baixo | Remanescente |
@@ -68,23 +67,25 @@ Situação em 01/12/2026:
 
 ### Quantidade
 
-| Situação | Hoje (01/12/2026) | Ao final do plano |
-|---|---|---|
-| Eliminados | **3** (S01, S05, S06) | **7** (mais S08, S25, S27 e S29) |
-| Remanescentes | 32 | 28 |
+| Situação | Quantidade (01/12/2026) |
+|---|---|
+| Eliminados | **7**: S01, S05, S06, S08, S25, S27 e S29 |
+| Remanescentes | **28** |
+
+Por categoria, os 7 eliminados ficam em **Dispensables** (S01, S08, S25, S27, S29), **Couplers** (S05) e **Object-Orientation Abusers** (S06). Nenhum smell de **Bloaters** ou de **Change Preventers** foi refatorado: os de Change Preventers (S02, S03) mudariam o comportamento e os de Bloaters (S07, S21, S28) são refatorações maiores (seção 5). As cinco categorias aparecem na **identificação**, como pede o trabalho.
 
 ## 3. Técnicas de refatoração usadas (Tópico 11)
 
 | Grupo do Tópico 11 | Técnica | Smell | Situação |
 |---|---|---|---|
 | Composing Methods | Extract Method | S01 | ✅ PR #2 |
-| Composing Methods | Extract Method | S27 | ⏳ pendente |
+| Composing Methods | Extract Method | S27 | ✅ PR #4 |
 | Moving Features Between Objects | Remove Middle Man | S05 (e S06) | ✅ PR #3 |
-| Organizing Data | Replace Magic Number with Symbolic Constant | S25 | ⏳ pendente |
-| Simplifying Conditional Expressions | Consolidate Duplicate Conditional Fragments | S29 | ⏳ pendente |
-| Dealing with Generalization | Extract Superclass | S08 | ⏳ pendente |
+| Organizing Data | Replace Magic Number with Symbolic Constant | S25 | ✅ PR #6 |
+| Simplifying Conditional Expressions | Consolidate Duplicate Conditional Fragments | S29 | ✅ PR #7 |
+| Dealing with Generalization | Extract Superclass | S08 | ✅ PR #5 |
 
-Ao final, **5 dos 6 grupos** são usados (o mínimo exigido é 4). Só *Simplifying Method Calls* não é usado.
+Foram usados **5 dos 6 grupos** são usados (o mínimo exigido é 4). Só *Simplifying Method Calls* não é usado.
 
 ## 4. Os smells refatorados: antes e depois
 
@@ -197,14 +198,14 @@ var tarefa = await _tarefaAplic.PausarAsync(id, cancellationToken);
 
 Ao remover a Facade, também saíram as strings `"pausar"`, `"retomar"` e as outras, junto com o `switch` que lançava `ArgumentException`. Isso elimina o **S06**. O comportamento foi preservado: os 24 testes chamam a API de verdade (rotas, códigos 200, 201, 204, 400 e 404, e o JSON das respostas) e passaram antes e depois.
 
-### 4.3 S27 – Duplicate Code no cliente HTTP (⏳ pendente, Maria)
+### 4.3 S27 – Duplicate Code no cliente HTTP (✅ PR #4)
 
 | Item | Valor |
 |---|---|
 | Categoria | Dispensables |
 | Técnica | Extract Method (Composing Methods) |
-| Arquivo | `src/api/tarefas.js` |
-| PR | ⏳ a abrir, autora Maria, revisora Vitoria |
+| Arquivo | `src/api/tarefas.js` (commit `812d100`) |
+| PR | [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4), autora Maria, revisora Vitoria |
 | Testes que protegem | `src/api/tarefas.test.js` (21 testes que conferem os argumentos de cada `fetch`) |
 
 **Antes** (padrão repetido nas 8 funções):
@@ -217,7 +218,7 @@ export async function concluir(id) {
 }
 ```
 
-**Depois (previsto, validado localmente com os 27 testes passando):**
+**Depois:**
 
 ```js
 async function requisitar(mensagemErro, ...argumentosFetch) {
@@ -236,19 +237,21 @@ export function concluir(id) {
 }
 ```
 
-### 4.4 S08 – DTOs idênticos (⏳ pendente, Maria)
+O comportamento foi preservado: os 27 testes do frontend passaram antes (`53429cc`) e depois (`812d100`). Os 21 testes de `tarefas.test.js` conferem a URL, o método, os headers e o corpo de cada `fetch`, e as mensagens de erro. O `tarefas.js` continua com 100% de cobertura. A cobertura do frontend caiu de 41,93% para 40,49% porque o código repetido que saiu estava todo coberto.
+
+### 4.4 S08 – DTOs idênticos (✅ PR #5)
 
 | Item | Valor |
 |---|---|
 | Categoria | Dispensables |
 | Técnica | Extract Superclass (Dealing with Generalization) |
-| Arquivos | `TaskFlow.Aplicacao/DTOs/` (`TarefaDadosDto.cs` novo, `TarefaCriarDto.cs`, `TarefaAtualizarDto.cs`) |
-| PR | ⏳ a abrir, autora Maria, revisora Eunice |
+| Arquivos | `TaskFlow.Aplicacao/DTOs/` (`TarefaDadosDto.cs` novo, `TarefaCriarDto.cs`, `TarefaAtualizarDto.cs`; commit `15c8c51`) |
+| PR | [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5), autora Maria, revisora Eunice |
 | Testes que protegem | `TaskFlow.Testes/Api/TarefasApiTests.cs` (POST e PUT pela API) |
 
 **Antes:** `TarefaCriarDto` e `TarefaAtualizarDto` declaravam os mesmos 5 campos (`Titulo`, `Descricao`, `Disciplina`, `Prioridade` e `DataEntrega`).
 
-**Depois (previsto, validado localmente com os 36 testes passando e 3 avisos CS8618 a menos):**
+**Depois:**
 
 ```csharp
 public abstract class TarefaDadosDto
@@ -265,19 +268,21 @@ public class TarefaCriarDto : TarefaDadosDto { }
 public class TarefaAtualizarDto : TarefaDadosDto { }
 ```
 
-### 4.5 S29 – Botões duplicados no TarefaCard (⏳ pendente, Vitoria)
+O comportamento foi preservado: os 36 testes do backend passaram antes e depois, incluindo os testes de integração que criam (POST) e atualizam (PUT) tarefas pela API. Os avisos do build caíram de 12 para 9, porque os 3 avisos `CS8618` que se repetiam nos dois DTOs agora aparecem uma vez só, na classe base. Esses avisos são o S09 e ficam como melhoria futura, como registrado na revisão do PR.
+
+### 4.5 S29 – Botões duplicados no TarefaCard (✅ PR #7)
 
 | Item | Valor |
 |---|---|
 | Categoria | Dispensables |
 | Técnica | Consolidate Duplicate Conditional Fragments (Simplifying Conditional Expressions) |
-| Arquivo | `src/components/TarefaCard.jsx` |
-| PR | ⏳ a abrir, autora Vitoria, revisora Eunice |
-| Testes que protegem | `src/components/TarefaCard.test.jsx` (16 testes novos, que passaram também no código original) |
+| Arquivo | `src/components/TarefaCard.jsx` (commits `470945a` testes e `e486651` refatoração) |
+| PR | [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7), autora Vitoria, revisora Eunice |
+| Testes que protegem | `src/components/TarefaCard.test.jsx` (16 testes novos, commitados antes da refatoração e aprovados no código original) |
 
 **Antes:** dois blocos, `status === 'Pendente'` e `status === 'Pausada'`, cada um com 4 botões. Concluir, Editar e Excluir eram repetidos nos dois.
 
-**Depois (previsto, validado localmente com os 43 testes passando):**
+**Depois:**
 
 ```jsx
 {(status === 'Pendente' || status === 'Pausada') && (
@@ -294,19 +299,23 @@ public class TarefaAtualizarDto : TarefaDadosDto { }
 )}
 ```
 
-### 4.6 S25 – Magic Numbers no App (⏳ pendente, Vitoria)
+O comportamento foi preservado: os 16 testes novos passaram no código original (commit `470945a`, 43/43) e depois da refatoração (`e486651`, 43/43). A cobertura de linhas do `TarefaCard.jsx` foi de 8,88% para 92,85%.
+
+### 4.6 S25 – Magic Numbers no App (✅ PR #6)
 
 | Item | Valor |
 |---|---|
 | Categoria | Dispensables |
 | Técnica | Replace Magic Number with Symbolic Constant (Organizing Data) |
-| Arquivo | `src/App.jsx` |
-| PR | ⏳ a abrir, autora Vitoria, revisora Maria |
-| Testes que protegem | `src/App.test.jsx`; os valores das constantes são idênticos aos números originais |
+| Arquivo | `src/App.jsx` (commit `b74d5e6`) |
+| PR | [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6), autora Vitoria, revisora Maria |
+| Testes que protegem | `src/App.test.jsx`, que já existia. Ele executa as linhas do `INTERVALO_NOTIFICACOES_MS` e do `ALTURA_MINIMA_PAINEL`. As linhas do `MAX_TENTATIVAS_POSICAO` e do `MAX_NOTIFICACOES` **não são executadas** pelos testes; nelas, a garantia é o diff, que troca o número pelo nome com o mesmo valor |
 
 **Antes:** `tentativa < 500`, `.slice(0, 6)`, `setInterval(atualizarNotificacoes, 8000)` e `Math.max(420, ...)`.
 
-**Depois (previsto, validado localmente):** as constantes `MAX_TENTATIVAS_POSICAO = 500`, `INTERVALO_NOTIFICACOES_MS = 8000`, `MAX_NOTIFICACOES = 6` e `ALTURA_MINIMA_PAINEL = 420`, cada uma com um comentário explicando o valor, usadas no lugar dos números.
+**Depois:** as constantes `MAX_TENTATIVAS_POSICAO = 500`, `INTERVALO_NOTIFICACOES_MS = 8000`, `MAX_NOTIFICACOES = 6` e `ALTURA_MINIMA_PAINEL = 420`, cada uma com um comentário explicando o valor, usadas no lugar dos números.
+
+Os 27 testes do frontend passaram antes (`a59230b`) e depois (`b74d5e6`). O ESLint e o Prettier ficaram sem avisos.
 
 ## 5. Smells remanescentes e por que ficaram
 
@@ -325,7 +334,10 @@ public class TarefaAtualizarDto : TarefaDadosDto { }
 - PR #3 (S05 e S06): https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3, commits `36b7797` (testes), `c5ad24e` (refatoração) e `7a1084f` (cobertura)
 - Código original: https://github.com/EuniceCorreia/TaskFlow-Trabalho/tree/v0-original
 - Catálogo original: [Entrega 01](Entrega%2001%20Dossi%C3%AA%20e%20diagn%C3%B3stico%20inicial.md), seção 6
-- ⏳ PRs do S27, S08, S25 e S29: acrescentar os links quando forem abertos
+- PR #4 (S27): https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4, commit `812d100`
+- PR #5 (S08): https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5, commit `15c8c51`
+- PR #6 (S25): https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6, commit `b74d5e6`
+- PR #7 (S29): https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7, commits `470945a` (testes) e `e486651` (refatoração)
 
 ## Roteiro de 1 minuto
 

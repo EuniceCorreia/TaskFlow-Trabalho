@@ -26,7 +26,7 @@
 
 ## Situação deste documento
 
-Atualizado em **01/12/2026**. Os itens marcados com **⏳ pendente** dependem dos PRs da Maria (S27 e S08) e da Vitoria (S25 e S29), que ainda não foram mesclados. Eles devem ser atualizados com os números reais antes da entrega.
+Atualizado em **01/12/2026**, depois do merge dos 7 PRs (`main` em `11e237a`). Todos os números foram medidos nesse estado ou no commit indicado ao lado de cada um. A única decisão ainda em aberto é a licença (ver [06 – Documentação](06-documentacao.md)).
 
 ## Evidências
 

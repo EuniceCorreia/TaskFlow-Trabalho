@@ -81,22 +81,23 @@ O plano da Entrega 01 foi reduzido ao minimo que atende aos requisitos: uma refa
 | [#1](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/1) | — | Infraestrutura de qualidade | Eunice | mesclado |
 | [#2](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/2) | S01 | Extract Method (Composing Methods) | Eunice | mesclado |
 | [#3](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/3) | S05 (e S06) | Remove Middle Man (Moving Features Between Objects) | Eunice | mesclado |
-| — | S27 | Extract Method (Composing Methods) | Maria | pendente |
-| — | S08 | Extract Superclass (Dealing with Generalization) | Maria | pendente |
-| — | S25 | Replace Magic Number with Symbolic Constant (Organizing Data) | Vitoria | pendente |
-| — | S29 | Consolidate Duplicate Conditional Fragments (Simplifying Conditional Expressions) | Vitoria | pendente |
+| [#4](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/4) | S27 | Extract Method (Composing Methods) | Maria | mesclado |
+| [#5](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/5) | S08 | Extract Superclass (Dealing with Generalization) | Maria | mesclado |
+| [#6](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/6) | S25 | Replace Magic Number with Symbolic Constant (Organizing Data) | Vitoria | mesclado |
+| [#7](https://github.com/EuniceCorreia/TaskFlow-Trabalho/pull/7) | S29 | Consolidate Duplicate Conditional Fragments (Simplifying Conditional Expressions) | Vitoria | mesclado |
 
 Com o S05, a **Facade** aplicada na disciplina de Design Patterns foi removida: ela so repassava chamadas para a `TarefaAplic`. A secao "Projeto Final 02" abaixo descreve o projeto como era naquela disciplina; a Facade original continua na tag `v0-original`.
 
-### Resultados ate agora
+### Resultados
 
-| Metrica | Original | Hoje na `main` |
+| Metrica | Original | Final na `main` (01/12/2026) |
 |---|---|---|
 | Testes do backend | 0 | 36 |
-| Cobertura de linhas do backend | 0% | 88,21% (sem o codigo gerado pelo compilador; 54,60% contando) |
-| Testes do frontend | 27 | 27 (43 com o PR do S29) |
-| Cobertura de linhas do frontend | 45,77% | 41,93% (cerca de 56% previsto com o PR do S29) |
-| Smells eliminados | 0 | 3 (7 ao final do plano) |
+| Cobertura de linhas do backend | 0% | 88,11% (sem o codigo gerado pelo compilador) |
+| Testes do frontend | 27 | 43 |
+| Cobertura de linhas do frontend | 45,77% | 56,37% |
+| Avisos do build do backend (`dotnet build`) | 10 | 9 (3 `CS8618` e 6 `NU1903`, ja contando o projeto de testes) |
+| Smells eliminados | 0 | 7 de 35 |
 
 Detalhes em [docs/02-cobertura-de-testes.md](docs/02-cobertura-de-testes.md).
 
@@ -109,7 +110,7 @@ Detalhes em [docs/02-cobertura-de-testes.md](docs/02-cobertura-de-testes.md).
 | Cobertura | coverlet (`coverlet.runsettings`) | `@vitest/coverage-v8` |
 | CI | GitHub Actions (`quality.yml`) | GitHub Actions (`quality.yml`) |
 | Hooks | Husky + lint-staged + commitlint | Husky + lint-staged + commitlint |
-| IA | Claude (Anthropic) e GitHub Copilot, com revisao humana obrigatoria e registro de uso em cada PR | idem |
+| IA | Claude (Anthropic), Gemini (Google) e ChatGPT (OpenAI), com revisao humana obrigatoria e registro de uso em cada PR e em [docs/03-ferramentas.md](docs/03-ferramentas.md) | idem |
 
 Versoes e configuracoes em [docs/03-ferramentas.md](docs/03-ferramentas.md).
 
