@@ -1,0 +1,15 @@
+{
+  "name": "taskflow-trabalho",
+  "private": true,
+  "description": "Ferramentas de qualidade do repositório (hooks do Git e validação de commits).",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3"
+  },
+  "type": "module"
+}

@@ -1,0 +1,97 @@
+name: Qualidade
+
+# Checagens de qualidade da Entrega 02 (Refatoração).
+# Fica separado do devsecops.yml, que continua igual.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # ─────────────── Conventional Commits (commitlint) ───────────────
+  commitlint:
+    name: Commitlint
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Validar mensagens dos commits do PR
+        run: >
+          npx commitlint
+          --from ${{ github.event.pull_request.base.sha }}
+          --to ${{ github.event.pull_request.head.sha }}
+          --verbose
+
+  # ─────────────── Frontend: lint e formatação ───────────────
+  frontend:
+    name: Frontend (lint e formatação)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: taskflow-frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: taskflow-frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint -- --max-warnings=0
+
+      - name: Formatação (Prettier)
+        run: npm run format:check
+
+  # ─────────────── Backend: formatação, build e testes ───────────────
+  backend:
+    name: Backend (formatação, build e testes)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: taskflow-backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - run: dotnet restore TaskFlow.sln
+
+      - name: Formatação (dotnet format)
+        run: dotnet format whitespace TaskFlow.sln --verify-no-changes
+
+      - name: Build
+        run: dotnet build TaskFlow.sln --no-restore
+
+      - name: Testes com cobertura
+        run: dotnet test TaskFlow.sln --no-build --collect:"XPlat Code Coverage" --results-directory ./coverage
+
+      - name: Guardar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-backend
+          path: taskflow-backend/coverage
+          if-no-files-found: ignore
